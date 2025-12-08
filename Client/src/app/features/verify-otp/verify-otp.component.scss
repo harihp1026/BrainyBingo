@@ -1,0 +1,94 @@
+.otp-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 2rem;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 1rem;
+    color: #3f51b5;
+}
+
+.email-info {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.otp-input-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+
+    input {
+        width: 40px;
+        height: 50px;
+        font-size: 1.5rem;
+        text-align: center;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        transition: border-color 0.3s;
+
+        &:focus {
+            outline: none;
+            border-color: #3f51b5;
+        }
+    }
+}
+
+.timer {
+    font-weight: bold;
+    color: #3f51b5;
+    margin-bottom: 1rem;
+
+    &.expired {
+        color: red;
+    }
+}
+
+.error-message {
+    color: #d32f2f;
+    margin-bottom: 1rem;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 1 rem;
+
+    button {
+        min-width: 100px;
+    }
+}
+
+.resend-section {
+    margin-top: 10px;
+
+    button[disabled] {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+//Responsive tweaks for mobile
+@media (max-width: 480px) {
+    .otp-container {
+        padding: 1rem;
+
+        .otp-input-group {
+            gap: 6px;
+
+            input {
+                width: 35px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+    }
+}

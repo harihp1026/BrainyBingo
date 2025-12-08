@@ -1,0 +1,16 @@
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\bin\Debug\net6.0\OnlineQuiz.DAL.deps.json
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\bin\Debug\net6.0\OnlineQuiz.DAL.dll
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\bin\Debug\net6.0\OnlineQuiz.DAL.pdb
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\bin\Debug\net6.0\OnlineQuiz.Models.dll
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\bin\Debug\net6.0\OnlineQuiz.Models.pdb
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.csproj.AssemblyReference.cache
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.AssemblyInfoInputs.cache
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.AssemblyInfo.cs
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.csproj.CoreCompileInputs.cache
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.sourcelink.json
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQu.4AA4F905.Up2Date
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.dll
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\refint\OnlineQuiz.DAL.dll
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\OnlineQuiz.DAL.pdb
+C:\Users\h.thiyagaraj\Hari\Source Project\BrainyBingo\Brainy-Bingo\Server\OnlineQuiz.DAL\obj\Debug\net6.0\ref\OnlineQuiz.DAL.dll

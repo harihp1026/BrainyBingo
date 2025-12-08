@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.6.33815.320
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineQuiz.WebAPI", "Online Quiz\OnlineQuiz.WebAPI.csproj", "{73EE6361-52DD-4EC2-AFD2-B2727560F4A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineQuiz.Models", "OnlinePortal.Models\OnlineQuiz.Models.csproj", "{16420EFA-11D7-4681-AB17-BC44F3568353}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineQuiz.DAL", "OnlineQuiz.DAL\OnlineQuiz.DAL.csproj", "{6021BDD8-1698-429D-885D-CF1E13F52141}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineQuiz.BLL", "OnlineQuiz.BLL\OnlineQuiz.BLL.csproj", "{47E470F2-BD5D-4196-9038-012965B321AF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{73EE6361-52DD-4EC2-AFD2-B2727560F4A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73EE6361-52DD-4EC2-AFD2-B2727560F4A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73EE6361-52DD-4EC2-AFD2-B2727560F4A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73EE6361-52DD-4EC2-AFD2-B2727560F4A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{16420EFA-11D7-4681-AB17-BC44F3568353}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16420EFA-11D7-4681-AB17-BC44F3568353}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16420EFA-11D7-4681-AB17-BC44F3568353}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16420EFA-11D7-4681-AB17-BC44F3568353}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6021BDD8-1698-429D-885D-CF1E13F52141}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6021BDD8-1698-429D-885D-CF1E13F52141}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6021BDD8-1698-429D-885D-CF1E13F52141}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6021BDD8-1698-429D-885D-CF1E13F52141}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47E470F2-BD5D-4196-9038-012965B321AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47E470F2-BD5D-4196-9038-012965B321AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47E470F2-BD5D-4196-9038-012965B321AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47E470F2-BD5D-4196-9038-012965B321AF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5509B2DB-5C80-4755-965B-A18B7D238939}
+	EndGlobalSection
+EndGlobal

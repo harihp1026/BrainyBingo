@@ -1,0 +1,7 @@
+Skilled and adaptable Software Engineer with 1 year of experience in designing, developing, and implementing innovative software solutions. Proficient in programming languages such as Java, Python, and JavaScript, and experienced in agile software development methodologies. Adept at problem-solving, collaborating with cross-functional teams, and delivering high-quality, user-centric applications. Passionate about staying up-to-date with the latest industry trends and technologies to drive continuous improvement and deliver exceptional results.
+
+If user selects Male in gender ,it should autoselect Mr in radio button.
+If user selects Female in gender ,it should autoselect Mrs in radio button.
+Show an text area below and display the javascript function for above process in the text area.
+Display another text area below and explain the javascript function in natural language(English)
+

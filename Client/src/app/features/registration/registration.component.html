@@ -1,0 +1,49 @@
+<div class="registration-container">
+    <mat-card class="form-card">
+        <h2>User Registration</h2>
+        <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+            <mat-form-field appearance="fill">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="username" required type="text">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Email ID</mat-label>
+                <input matInput formControlName="email" required type="email">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="passwordhash" required type="password">
+                <button mat-icon-button matSuffix type="button" matTooltip="Password must contain atleast 8 characters, uppercase, lowercase, and special character"
+                    matTooltipShowDelay="200" matTooltipHideDelay="300" aria-label="Password Requirements">
+                    <mat-icon color="accent">info</mat-icon>
+                </button>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Re-enter Password</mat-label>
+                <input matInput formControlName="confirmPassword" type="password">
+            </mat-form-field>
+            <div *ngIf="registrationForm.errors?.['mismatch'] && registrationForm.touched" class="error">
+                Passwords do not match. Please try again
+            </div>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Select Role</mat-label>
+                <mat-select formControlName="roleId" required>
+                    <mat-option *ngFor="let role of roles" [value]="role.RoleId">
+                        {{role.RoleName}}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="registrationForm.get('roleId')?.hasError('required') && registrationForm.get('roleId')?.touched">
+                     Role is required
+                </mat-error>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit"
+                [disabled]="registrationForm.invalid">Register</button>
+            <button mat-button color="warn" type="button" (click)="cancel()">Cancel</button>
+        </form>
+    </mat-card>
+</div>

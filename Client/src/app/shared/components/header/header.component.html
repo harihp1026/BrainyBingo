@@ -1,0 +1,78 @@
+<!-- <header>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-sm-3 col-3">
+                <div class="logo">
+                    <img src="assets/answer.png" alt="OnlineQuizLogo">
+                </div>
+            </div>
+            <div class="col-md-9 col-sm-9 col-9 text-end">
+                <div class="menu">
+                    <ul>
+                        <li>Home</li>
+                        <li>About</li>
+                        <li>Contact</li>
+                        <li>Login</li>
+                        <li>Register</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</header> -->
+
+<!-- <header class="header">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="assets/answer.png" alt="Logo" width="30" height="24">
+                <span class="app-name center-text">Brainy Bingo</span>
+            </a>
+        </div>
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item spacing">
+                    <a class="nav-link  custom-link">Home</a>
+                </li>
+                <li class="nav-item spacing">
+                    <a class="nav-link  custom-link">About</a>
+                </li>
+                <li class="nav-item spacing">
+                    <a class="nav-link  custom-link">Contact</a>
+                </li>
+                <li class="nav-item spacing">
+                    <a class="nav-link custom-link">Login</a>
+                </li>
+                <li class="nav-item spacing">
+                    <a class="nav-link  custom-link">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header> -->
+
+<mat-toolbar color="primary" class="mat-elevation-z4">
+    <img src="assets/answers.png" alt="BrainyBingo" width="30" height="30" class="logo-img">
+    <span class="app-title">Brainy Bingo</span>
+
+    <span class="spacer"></span>
+
+    <button mat-button routerLink="/home">Home</button>
+    <button mat-button routerLink="/about">About</button>
+    <button mat-button routherLink="/contact">Contact</button>
+
+    <ng-container *ngIf="!isLoggedIn">
+        <button mat-button routerLink="/feature/login">Login</button>
+        <button mat-button routerLink="/feature/register">Register</button>
+    </ng-container>
+
+    <ng-container *ngIf="isLoggedIn">
+        <button mat-button [matMenuTriggerFor]="userMenu">{{ userName }}</button>
+        <mat-menu #userMenu>
+            <button mat-menu-item routerLink="/dashboard">Dashboard</button>
+            <button mat-menu-item (click)="logout()">Logout</button>
+        </mat-menu>
+    </ng-container>
+</mat-toolbar>

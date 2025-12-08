@@ -1,0 +1,21 @@
+// body {
+//     display: flex;
+//     flex-direction: column;
+//     min-height: 100vh;
+// }
+
+.footer {
+    margin-top: auto;
+    /* Pushes the footer to the bottom */
+    background-color: #f8f9fa;
+    /* Change this to your preferred color */
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    
+}
+
+.about-us {
+    text-align: center;
+}

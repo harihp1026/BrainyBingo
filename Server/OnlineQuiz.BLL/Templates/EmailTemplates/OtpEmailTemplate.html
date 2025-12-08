@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <style>
+        .container{
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+        .otp{
+            font-size: 24px;
+            font-weight: bold;
+            color: #2E86C1;
+        }
+        .note{
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Brainy Bingo - Email Verification</h2>
+        <p>Hi {{Username}},</p>
+        <p>Your OTP code for Email Verification is: </p>
+        <p class="otp">{{OTP}}</p>
+        <p class="note">This code will expire in 5 minutes. Do not share it with anyone.</p>
+    </div>
+</body>
+</html>

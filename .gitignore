@@ -1,0 +1,43 @@
+###############
+#  ANGULAR
+###############
+Client/node_modules/
+Client/dist/
+Client/.angular/
+Client/.vs/
+Client/.vscode/
+Client/Package-lock.json
+
+###############
+#  .NET
+###############
+Server/bin/
+Server/obj/
+Server/_upgradeReport_Files/
+Server/Backup*/
+Server/TestResults/
+Server/.vs/
+Server/Online Quiz/appsettings.json
+Server/Online Quiz/appsettings.*.json
+appsettings.json
+appsettings.*.json
+
+# VS / IDE
+.vscode/
+.vs/
+
+###############
+#  ENV / SECRET FILES
+###############
+*.env
+*.user
+*.db
+*.db-shm
+*.db-wal
+
+###############
+#  SYSTEM FILES
+###############
+.vscode/
+*.log
+Thumbs.db

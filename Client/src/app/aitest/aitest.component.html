@@ -1,0 +1,44 @@
+<form>
+  <select [(ngModel)]="gender" (change)="generateDescription()" name="gender">
+    <option value="">Select Gender</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+
+  <input [(ngModel)]="profession" (input)="generateDescription()" placeholder="Profession" name="profession" />
+
+  <input [(ngModel)]="experience" (input)="generateDescription()" type="number" placeholder="Experience (Years)" name="experience" />
+
+  <textarea [value]="description" readonly></textarea>
+</form>
+
+
+<h2>Gender-Based Title Selector</h2>
+
+<label for="genderSelect">Select Gender:</label>
+<select id="genderSelect" [(ngModel)]="genderForTitle" (change)="generateCodeFromGender()" name="genderForTitle">
+  <option value="">-- Select Gender --</option>
+  <option value="Male">Male</option>
+  <option value="Female">Female</option>
+</select>
+
+<div>
+  <label><input type="radio" name="title" [checked]="selectedTitle === 'Mr'" /> Mr</label>
+  <label><input type="radio" name="title" [checked]="selectedTitle === 'Mrs'" /> Mrs</label>
+</div>
+
+<br/>
+
+<label>Generated Function (via Claude):</label>
+<textarea rows="10" cols="80" [value]="generatedFunction" readonly></textarea>
+
+<br/>
+
+<label>Explanation (via Claude):</label>
+<textarea rows="8" cols="80" [value]="generatedExplanation" readonly></textarea>
+
+<!-- Loading Overlay -->
+<div *ngIf="isLoading" class="loading-overlay">
+  <div class="spinner"></div>
+  <p>Generating response from AI. Please wait...</p>
+</div>

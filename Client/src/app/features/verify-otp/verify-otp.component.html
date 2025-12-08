@@ -1,0 +1,38 @@
+<div class="otp-container mat-elevation-z4">
+    <h2>OTP Verification</h2>
+
+    <!--Display Masked Email-->
+    <p class="email-info">OTP sent to: <strong>{{maskedEmail}}</strong></p>
+
+    <!--Otp input boxes-->
+    <div class="otp-input-group">
+        <input *ngFor="let digit of otpArray; let i = index"
+            maxlength="1"
+            matInput
+            type="text"
+            [(ngModel)]="otp[i]"
+            (keyup)="moveFocus($event,i)" 
+            #otpInput>
+    </div>
+
+    <!--Countdown-->
+    <p class="timer" [class.expired]="isExpired">
+        OTP expires in: {{countdownDisplay}} 
+    </p>
+
+    <!--Error message-->
+    <p *ngIf="errorMessage" class="error-messsage">
+        {{errorMessage}}
+    </p>
+
+    <!--Buttons-->
+    <div class="button-group">
+        <button mat-raised-button color="primary" (click)="verifyOtp()">Verify</button>
+        <button mat-button (click)="goBack()">Cancel</button>
+    </div>
+
+    <!--Resend OTP-->
+    <div class="resend-section">
+        <button mat-stroked-button color="accent" (click)="resendOtp()" [disabled]="!canResend">Resend OTP</button>
+    </div>
+</div>
