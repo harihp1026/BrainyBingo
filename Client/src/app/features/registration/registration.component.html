@@ -32,8 +32,8 @@
             <mat-form-field appearance="fill">
                 <mat-label>Select Role</mat-label>
                 <mat-select formControlName="roleId" required>
-                    <mat-option *ngFor="let role of roles" [value]="role.RoleId">
-                        {{role.RoleName}}
+                    <mat-option *ngFor="let role of roles" [value]="role.roleId">
+                        {{role.roleName}}
                     </mat-option>
                 </mat-select>
                 <mat-error *ngIf="registrationForm.get('roleId')?.hasError('required') && registrationForm.get('roleId')?.touched">

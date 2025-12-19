@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FeaturesService } from '../services/features.service';
+import { Role } from '../models/role.model';
 
 @Component({
   selector: 'app-registration',
@@ -12,7 +13,7 @@ import { FeaturesService } from '../services/features.service';
 export class RegistrationComponent implements OnInit {
 
   registrationForm!: FormGroup;
-  roles: any[] = [];
+  roles: Role[] = [];
 
   constructor(private fb: FormBuilder, private featuresService: FeaturesService, private router: Router) { }
 
@@ -32,12 +33,21 @@ export class RegistrationComponent implements OnInit {
     }, { validator: this.passwordMatch });
 
     this.loadRoles();
+
+  this.featuresService.testApi().subscribe({
+      next: res => {
+        console.log('Test API Response:', res);
+      },
+      error: err => {
+        console.error('Error calling Test API:', err);
+      }
+    });
   }
 
   loadRoles(): void {
     this.featuresService.getRoles().subscribe({
       next: res => {
-        this.roles = res.filter(r => r.RoleId !== 1);
+        this.roles = res.filter(r => r.roleId !== 1);
         console.log(this.roles);
       },
       error: err => console.error('Error fetching Roles', err)
