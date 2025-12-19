@@ -14,12 +14,12 @@ namespace OnlineQuiz.BLL.Interface
     {
         //List<Role> GetAllRoles();
 
-        Task<List<UserDetailsDTO>> GetAllUsersAsync();
+        //Task<List<UserDetailsDTO>> GetAllUsersAsync();
 
-        Task<List<RolesDTO>> GetAllRoles();
+        Task<List<RolesResponseDTO>> GetAllRoles();
 
-        Task<bool> RegisterUserAsync(UsersDTO user);
+        //Task<bool> RegisterUserAsync(UsersDTO user);
 
-        Task<ServiceResult> VerifyOtpAsync(string emailId, string enteredOtp);
+        //Task<ServiceResult> VerifyOtpAsync(string emailId, string enteredOtp);
     }
 }

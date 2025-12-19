@@ -33,13 +33,12 @@ namespace OnlineQuiz.WebAPI.Controllers.Extensions
         public static void ConfigureApplicationClasses(this IServiceCollection services, IConfiguration configuration)
         {
             //BLL
-            services.AddTransient<ICommonManager, CommonManager>();
-            services.AddTransient<ILoginManager, LoginManager>();
-
+            services.AddScoped<ICommonManager, CommonManager>();
+            services.AddScoped<ILoginManager, LoginManager>();
 
             //DAL
-            services.AddTransient<ICommonRepository, CommonRepository>();
-            services.AddTransient<ILoginRepository, LoginRepository>();
+            services.AddScoped<ICommonRepository, CommonRepository>();
+            services.AddScoped<ILoginRepository, LoginRepository>();
 
             // JWT Helper
             services.AddTransient<JWTHelper>();

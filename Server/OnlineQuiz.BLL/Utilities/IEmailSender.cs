@@ -8,6 +8,6 @@ namespace OnlineQuiz.BLL.Utilities
 {
     public interface IEmailSender
     {
-        Task SendOtpAsync(string toEmail, string userName, string otp);
+        //Task SendOtpAsync(string toEmail, string userName, string otp);
     }
 }

@@ -23,55 +23,69 @@ namespace OnlineQuiz.BLL.Manager
             emailSender = sender;
         }
 
-        public async Task<List<UserDetailsDTO>> GetAllUsersAsync()
+        //public async Task<List<UserDetailsDTO>> GetAllUsersAsync()
+        //{
+        //    return await commonRepository.GetAllUsersAsync();
+        //}
+
+        public async Task<List<RolesResponseDTO>> GetAllRoles()
         {
-            return await commonRepository.GetAllUsersAsync();
+            try
+            {
+                var roles = await commonRepository.GetAllRoles();
+
+                return roles.Select(r => new RolesResponseDTO
+                {
+                    RoleId = r.RoleId,
+                    RoleName = r.Name,
+                    CreatedDate = r.CreatedDate
+                }).ToList();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Unable to fetch roles", ex);
+            }
         }
 
-        public async Task<List<RolesDTO>> GetAllRoles()
-        {
-            return await commonRepository.GetAllRoles();
-        }
+        //public async Task<bool> RegisterUserAsync(UsersDTO user)
+        //{
+        //    var otp = OtpUseCase.GenerateOtp();
+        //    var hashedOtp = OtpUseCase.HashOtp(otp);
 
-        public async Task<bool> RegisterUserAsync(UsersDTO user)
-        {
-            var otp = OtpUseCase.GenerateOtp();
-            var hashedOtp = OtpUseCase.HashOtp(otp);
+        //    var result =  await commonRepository.RegisterUserWithOtpAsync(user, hashedOtp);
 
-            var result =  await commonRepository.RegisterUserWithOtpAsync(user, hashedOtp);
+        //    if (result)
+        //    {
+        //        await emailSender.SendOtpAsync(user.Email, user.Username, otp);
+        //    }
+        //    return result;
+        //}
 
-            if (result)
-            {
-                await emailSender.SendOtpAsync(user.Email, user.Username, otp);
-            }
-            return result;
-        }
+        //public async Task<ServiceResult> VerifyOtpAsync(string emailId, string enteredOtp)
+        //{
+        //    var user = await commonRepository.GetUserByEmailAsync(emailId);
 
-        public async Task<ServiceResult> VerifyOtpAsync(string emailId, string enteredOtp)
-        {
-            var user = await commonRepository.GetUserByEmailAsync(emailId);
+        //    if (user == null)
+        //    {
+        //        return new ServiceResult { IsSuccess = false, Message = "User not found." };
+        //    }
+        //    var verificationDto = await commonRepository.GetOtpForUserRegisterAsync(user.UserId);
 
-            if (user == null)
-            {
-                return new ServiceResult { IsSuccess = false, Message = "User not found." };
-            }
-            var verificationDto = await commonRepository.GetOtpForUserRegisterAsync(user.UserId);
+        //    if(verificationDto == null || (verificationDto.IsUsed ?? false) || verificationDto.Expiry < DateTime.Now)
+        //    {
+        //        return new ServiceResult { IsSuccess = false, Message = "OTP expired or already used."};
+        //    }
 
-            if(verificationDto == null || (verificationDto.IsUsed ?? false) || verificationDto.Expiry < DateTime.Now)
-            {
-                return new ServiceResult { IsSuccess = false, Message = "OTP expired or already used."};
-            }
+        //    var hashedEnteredOtp = OtpUseCase.HashOtp(enteredOtp);
 
-            var hashedEnteredOtp = OtpUseCase.HashOtp(enteredOtp);
+        //    if(hashedEnteredOtp != verificationDto.OtpCode)
+        //    {
+        //        return new ServiceResult { IsSuccess = false, Message = "Invalid OTP." };
+        //    }
 
-            if(hashedEnteredOtp != verificationDto.OtpCode)
-            {
-                return new ServiceResult { IsSuccess = false, Message = "Invalid OTP." };
-            }
-
-            await commonRepository.MarkOtpAsUsedAsync(verificationDto.VerificationId);
-            return new ServiceResult { IsSuccess = true, Message = "OTP verified successfully"};
-        }
+        //    await commonRepository.MarkOtpAsUsedAsync(verificationDto.VerificationId);
+        //    return new ServiceResult { IsSuccess = true, Message = "OTP verified successfully"};
+        //}
 
         //public List<Role> GetAllRoles()
         //{

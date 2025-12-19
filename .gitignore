@@ -22,6 +22,13 @@ Server/Online Quiz/appsettings.*.json
 appsettings.json
 appsettings.*.json
 
+**/bin/
+**/obj/
+
+Server/.vs/
+**/TestResults/
+**/_upgradeReport_Files/
+
 # VS / IDE
 .vscode/
 .vs/

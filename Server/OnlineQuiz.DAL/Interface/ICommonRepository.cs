@@ -1,5 +1,5 @@
 ﻿//using OnlinePortal.Models.OnlineQuizModels;
-using OnlineQuiz.DAL.DTO;
+
 using OnlineQuiz.Models.Models;
 using System;
 using System.Collections.Generic;
@@ -13,18 +13,18 @@ namespace OnlineQuiz.DAL.Interface
     {
         //List<Role> GetAllRoles();
 
-        Task<List<UserDetailsDTO>> GetAllUsersAsync();
+       // Task<List<UserDetailsDTO>> GetAllUsersAsync();
 
-        Task<List<RolesDTO>> GetAllRoles();
+        Task<List<Role>> GetAllRoles();
 
-        Task<UserDetailsDTO?> GetUserByEmailAsync(string email);
+        //Task<UserDetailsDTO?> GetUserByEmailAsync(string email);
 
-        Task<bool> RegisterUserWithOtpAsync(UsersDTO user, string otp);
+        //Task<bool> RegisterUserWithOtpAsync(UsersDTO user, string otp);
 
-        Task LogEmailAsync(string email, string subject, string body);
+        //Task LogEmailAsync(string email, string subject, string body);
 
-        Task<UserVerificationDTO?> GetOtpForUserRegisterAsync(int userId);
+       // Task<UserVerificationDTO?> GetOtpForUserRegisterAsync(int userId);
 
-        Task MarkOtpAsUsedAsync(int verificationId);
+       // Task MarkOtpAsUsedAsync(int verificationId);
     }
 }
