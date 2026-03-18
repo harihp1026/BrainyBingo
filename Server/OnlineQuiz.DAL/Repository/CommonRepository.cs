@@ -103,6 +103,21 @@ namespace OnlineQuiz.DAL.Repository
             }
         }
 
+        public async Task<IEnumerable<User>> GetAllUsers(string? search)
+        {
+            var query = _context.Users.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(u =>
+                u.Username.Contains(search) ||
+                u.Email.Contains(search)
+                );
+            }
+
+            return await query.ToListAsync();
+        }
+
         //public async Task<UserDetailsDTO?> GetUserByEmailAsync(string email)
         //{
         //    using (var command = _context.Database.GetDbConnection().CreateCommand())

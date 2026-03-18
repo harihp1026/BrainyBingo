@@ -1,0 +1,97 @@
+<div class="registration-container">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name">
+            <mat-error *ngIf="shouldShowError('name')">Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" />
+            <!-- pending state -->
+            <mat-hint *ngIf="email?.pending && !email?.invalid">Checking email availability...</mat-hint>
+            <!-- Required -->
+            <mat-error *ngIf="email?.touched && email?.hasError('required')">Email is required</mat-error>
+            <!-- Email Format -->
+            <mat-error *ngIf="email?.touched && email?.hasError('email')">Please enter a valid email</mat-error>
+            <!-- Async business error -->
+             <mat-error *ngIf="email?.touched && email?.hasError('emailTaken')">Email is already registered</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" formControlName="password" />
+            <mat-error *ngIf="shouldShowError('password') && password?.hasError('required')">Password is required</mat-error>
+            <mat-error *ngIf="shouldShowError('password') && password?.hasError('minlength')">Password must be at least 8 characters long</mat-error>
+            <mat-error *ngIf="shouldShowError('password') && password?.hasError('maxlength')">Password must be at most 16 characters long</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput type="password" formControlName="confirmPassword" />
+            <mat-error *ngIf="shouldShowError('confirmPassword') && confirmPassword?.hasError('required')">Confirm Password is required</mat-error>
+            <mat-error *ngIf="shouldShowError('confirmPassword') && confirmPassword?.hasError('passwordMismatch')">Passwords do not match</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Role</mat-label>
+            <mat-select formControlName="roleId">
+                <!-- Roles will come from API later -->
+                <mat-option [value]="1">Teacher</mat-option>
+                <mat-option [value]="2">Student</mat-option>
+            </mat-select>
+            <mat-error *ngIf="shouldShowError('roleId')">Role is required</mat-error>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">
+            Register
+        </button>
+    </form>
+</div>
+<!-- <mat-card class="form-card">
+        <h2>User Registration</h2>
+        <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+            <mat-form-field appearance="fill">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="username" required type="text">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Email ID</mat-label>
+                <input matInput formControlName="email" required type="email">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="passwordhash" required type="password">
+                <button mat-icon-button matSuffix type="button" matTooltip="Password must contain atleast 8 characters, uppercase, lowercase, and special character"
+                    matTooltipShowDelay="200" matTooltipHideDelay="300" aria-label="Password Requirements">
+                    <mat-icon color="accent">info</mat-icon>
+                </button>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Re-enter Password</mat-label>
+                <input matInput formControlName="confirmPassword" type="password">
+            </mat-form-field>
+            <div *ngIf="registrationForm.errors?.['mismatch'] && registrationForm.touched" class="error">
+                Passwords do not match. Please try again
+            </div>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Select Role</mat-label>
+                <mat-select formControlName="roleId" required>
+                    <mat-option *ngFor="let role of roles" [value]="role.roleId">
+                        {{role.roleName}}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="registrationForm.get('roleId')?.hasError('required') && registrationForm.get('roleId')?.touched">
+                     Role is required
+                </mat-error>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit"
+                [disabled]="registrationForm.invalid">Register</button>
+            <button mat-button color="warn" type="button" (click)="cancel()">Cancel</button>
+        </form>
+    </mat-card> -->

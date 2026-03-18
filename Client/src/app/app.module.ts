@@ -16,16 +16,19 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { AitestComponent } from './aitest/aitest.component';
-import { LoginComponent } from './features/login/login.component';
+import { LoginComponent } from './features/auth/login/login.component';
 import { SharedModule } from './shared/shared.module';
 import { FeaturesModule } from './features/features.module';
-import { HttpErrorInterceptor } from './core/interceptors/http-error.interceptor';
+import { AppHttpErrorInterceptor } from './core/interceptors/http-error.interceptor';
+import { UserDetailComponent } from './users/user-detail/user-detail.component';
+import { UserListComponent } from './users/user-list/user-list.component';
+import { UserModule } from './users/user/user.module';
 
 @NgModule({
   declarations: [
     AppComponent,
     FooterComponent,
-    AitestComponent,
+    AitestComponent
   ],
   imports: [
     BrowserModule,
@@ -33,6 +36,7 @@ import { HttpErrorInterceptor } from './core/interceptors/http-error.interceptor
     ReactiveFormsModule,
     SharedModule,
     FeaturesModule,
+    UserModule,
     FormsModule,
     HttpClientModule,
     BrowserAnimationsModule,
@@ -42,7 +46,7 @@ import { HttpErrorInterceptor } from './core/interceptors/http-error.interceptor
   ],
   providers: [{
     provide: HTTP_INTERCEPTORS,
-    useClass: HttpErrorInterceptor,
+    useClass: AppHttpErrorInterceptor,
     multi: true
   }],
   bootstrap: [AppComponent]

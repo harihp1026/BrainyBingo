@@ -81,6 +81,21 @@ namespace Online_Quiz.Controllers
             }
         }
 
+        [HttpGet("users")]
+        public async Task<IActionResult> GetAllUsers([FromQuery] string? search)
+        {
+            try
+            {
+                var users = await commonManager.GetAllUsers(search);
+                return Ok(users);
+            }
+            catch (Exception ex)
+            {
+                logger.LogError($"BBlog-CommonController-GetAllUsers_Method Error: {ex.Message}", ex);
+                return StatusCode(500, "An error occurred while fetching users.");
+            }
+        }
+
         //[Route("Register")]
         //[HttpPost]
         //public async Task<IActionResult> RegisterUser([FromBody] UsersDTO user)
