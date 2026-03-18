@@ -18,6 +18,8 @@ namespace OnlineQuiz.BLL.Interface
 
         Task<List<RolesResponseDTO>> GetAllRoles();
 
+        Task<IEnumerable<UsersDTO>> GetAllUsers(string? search);
+
         //Task<bool> RegisterUserAsync(UsersDTO user);
 
         //Task<ServiceResult> VerifyOtpAsync(string emailId, string enteredOtp);

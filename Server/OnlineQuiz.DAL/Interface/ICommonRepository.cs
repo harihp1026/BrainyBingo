@@ -17,6 +17,8 @@ namespace OnlineQuiz.DAL.Interface
 
         Task<List<Role>> GetAllRoles();
 
+        Task<IEnumerable<User>> GetAllUsers(string? search);
+
         //Task<UserDetailsDTO?> GetUserByEmailAsync(string email);
 
         //Task<bool> RegisterUserWithOtpAsync(UsersDTO user, string otp);

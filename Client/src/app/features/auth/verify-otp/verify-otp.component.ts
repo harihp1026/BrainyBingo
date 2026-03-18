@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, QueryList, ViewChildren, ViewContainerRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FeaturesService } from '../services/features.service';
+import { FeaturesService } from '../../services/features.service';
 
 @Component({
   selector: 'app-verify-otp',

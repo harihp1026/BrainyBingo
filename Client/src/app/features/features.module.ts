@@ -5,9 +5,9 @@ import { FeaturesRoutingModule } from './features-routing.module';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { RegistrationComponent } from './registration/registration.component';
-import { LoginComponent } from './login/login.component';
-import { VerifyOtpComponent } from './verify-otp/verify-otp.component';
+import { RegisterComponent } from './auth/register/register.component';
+import { LoginComponent } from './auth/login/login.component';
+import { VerifyOtpComponent } from './auth/verify-otp/verify-otp.component';
 import { RolesComponent } from './roles/roles.component';
 
 //Materail imports
@@ -25,7 +25,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @NgModule({
   declarations: [
-    RegistrationComponent,
+    RegisterComponent,
     LoginComponent,
     VerifyOtpComponent,
     RolesComponent
@@ -42,7 +42,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatButtonModule,
     MatTooltipModule,
     MatIconModule,
-    MatButtonModule,
+    
     MatTableModule,
     MatProgressSpinnerModule
   ]

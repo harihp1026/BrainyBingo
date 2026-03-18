@@ -7,6 +7,7 @@ Client/.angular/
 Client/.vs/
 Client/.vscode/
 Client/Package-lock.json
+Client/src/environments/environment.prod.ts
 
 ###############
 #  .NET

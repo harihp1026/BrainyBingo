@@ -1,0 +1,24 @@
+<p>user-list works!</p>
+
+<h2>User List</h2>
+
+<input type="text" [formControl]="searchControl" placeholder="Search users...">
+
+<p *ngIf = "isLoading">Searching.......</p>
+
+
+<ul>
+    <li *ngFor="let user of users" >
+        <span (click) = "selectUser(user)">
+            {{ user.Username }}
+        </span>
+
+        <app-user-detail
+            *ngIf = "selectedUser?.Userid === user.Userid"
+            [user]="user"
+            (deleteUser)="handleDelete($event)">
+        </app-user-detail>
+    </li>
+
+    
+</ul>

@@ -47,6 +47,24 @@ namespace OnlineQuiz.BLL.Manager
             }
         }
 
+        public async Task<IEnumerable<UsersDTO>> GetAllUsers(string? search)
+        {
+            try
+            {
+                var users = await commonRepository.GetAllUsers(search);
+
+                return users.Select(u => new UsersDTO
+                {
+                    UserId = u.UserId,
+                    Username = u.Username,
+                    Email = u.Email
+                }).ToList();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Unable to fetch users", ex);
+            }
+        }
         //public async Task<bool> RegisterUserAsync(UsersDTO user)
         //{
         //    var otp = OtpUseCase.GenerateOtp();
