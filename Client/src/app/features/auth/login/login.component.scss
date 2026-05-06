@@ -1,11 +1,380 @@
-.login-container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 90vh;
+// Color Variables
+$primary-green: #4caf50;
+$dark-green: #388e3c;
+$error-red: #f44336;
+$text-primary: #212121;
+$text-secondary: #757575;
+$border-gray: #e0e0e0;
+$background-light: #f5f7fa;
+$background-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+$header-gradient: linear-gradient(135deg, $primary-green 0%, $dark-green 100%);
+
+// Animations
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-mat-card{
-    width: 100%;
-    max-width: 400px;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// Main Container
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px - 50px); // Account for header and footer heights
+  padding: 2rem 1rem;
+  background: $background-gradient;
+  animation: fadeIn 0.5s ease-in-out;
+
+  @media (max-width: 768px) {
+    min-height: calc(100vh - 56px - 50px); // Smaller header on tablet
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem 0.5rem;
+  }
+}
+
+// Login Card
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideInUp 0.6s ease-out;
+  padding: 0;
+
+  mat-card-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    max-width: 100%;
+    border-radius: 16px;
+    
+    mat-card-content {
+      padding: 1.5rem;
+      gap: 1.2rem;
+    }
+  }
+}
+
+// Header with Gradient
+.card-header {
+  background: $header-gradient;
+  padding: 2rem;
+  color: white;
+  text-align: center;
+  border-radius: 24px 24px 0 0;
+
+  .header-content {
+    margin: 0;
+    padding: 0;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+
+    @media (max-width: 480px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .subtitle {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.95;
+    letter-spacing: 0.2px;
+  }
+}
+
+// Error Message
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: rgba($error-red, 0.08);
+  border: 1px solid rgba($error-red, 0.3);
+  border-radius: 8px;
+  color: $error-red;
+  font-size: 0.9rem;
+  animation: slideInUp 0.3s ease-out;
+
+  mat-icon {
+    font-size: 1.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1;
+    line-height: 1.4;
+  }
+}
+
+// Form Fields
+.full-width {
+  width: 100%;
+
+  ::ng-deep {
+    .mdc-text-field {
+      width: 100%;
+    }
+  }
+}
+
+mat-form-field {
+  display: block;
+
+  .field-icon {
+    color: $primary-green;
+    margin-right: 0.5rem;
+    transition: color 0.3s ease;
+  }
+
+  &:hover .field-icon {
+    color: $dark-green;
+  }
+
+  &.mat-focused .field-icon {
+    color: $dark-green;
+  }
+}
+
+// Required Indicator
+.required {
+  color: $error-red;
+  margin-left: 2px;
+}
+
+// Remember Me & Forgot Password Row
+.remember-forgot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0 0.5rem 0;
+
+  mat-checkbox {
+    margin: 0;
+
+    ::ng-deep {
+      .mdc-checkbox__background {
+        border-color: $border-gray;
+      }
+
+      .mdc-checkbox--selected .mdc-checkbox__background {
+        background-color: $primary-green;
+        border-color: $primary-green;
+      }
+    }
+  }
+
+  .forgot-password-link {
+    color: $primary-green;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: $dark-green;
+      text-decoration: underline;
+    }
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    mat-checkbox {
+      min-height: 2rem;
+    }
+  }
+}
+
+// Login Button
+.login-button {
+  width: 100%;
+  height: 3rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 8px;
+  background: $header-gradient;
+  color: white;
+  transition: all 0.3s ease;
+
+  &:not(:disabled):hover {
+    box-shadow: 0 6px 20px rgba($primary-green, 0.4);
+    transform: translateY(-2px);
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  mat-spinner {
+    display: inline-block;
+    margin-right: 0.75rem;
+
+    ::ng-deep circle {
+      stroke: white;
+    }
+  }
+
+  span {
+    display: inline;
+  }
+}
+
+// Sign Up Link Section
+.signup-link-container {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid $border-gray;
+  margin: 0;
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: $text-secondary;
+  }
+
+  .signup-link {
+    color: $primary-green;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: $dark-green;
+      text-decoration: underline;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: $dark-green;
+      transition: width 0.3s ease;
+      margin-top: 2px;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+  }
+}
+
+// Material Spinner Styling (if needed)
+::ng-deep {
+  .error-snackbar {
+    background-color: $error-red !important;
+    color: white !important;
+
+    .mat-mdc-snack-bar-label {
+      font-weight: 500;
+    }
+  }
+
+  .mdc-notched-outline {
+    border-color: $border-gray;
+  }
+
+  .mdc-text-field--filled {
+    background-color: transparent;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .login-container {
+    min-height: auto;
+    padding: 1.5rem 1rem;
+  }
+
+  .login-card {
+    max-width: 100%;
+
+    mat-card-content {
+      padding: 1.5rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    mat-card-content {
+      padding: 1.25rem;
+    }
+  }
+
+  .card-header {
+    padding: 1.5rem;
+    border-radius: 16px 16px 0 0;
+
+    .title {
+      font-size: 1.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+    }
+  }
+
+  mat-form-field {
+    margin-bottom: 0.75rem;
+  }
+
+  .login-button {
+    height: 2.75rem;
+    font-size: 0.95rem;
+  }
 }

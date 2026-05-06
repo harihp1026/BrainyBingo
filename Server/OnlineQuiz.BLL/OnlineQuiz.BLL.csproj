@@ -13,6 +13,7 @@
 		<EmbeddedResource Include="Templates\EmailTemplates\OtpEmailTemplate.html" />
 	</ItemGroup>
 	<ItemGroup>
+	  <PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
 	  <PackageReference Include="SendGrid" Version="9.29.3" />
 	</ItemGroup>
 

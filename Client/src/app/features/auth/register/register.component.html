@@ -1,97 +1,137 @@
+<!-- REGISTRATION CONTAINER WITH GRADIENT BACKGROUND -->
+<!-- Main container for entire registration page including card and form -->
 <div class="registration-container">
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-        <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Name</mat-label>
-            <input matInput formControlName="name">
-            <mat-error *ngIf="shouldShowError('name')">Name is required</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Email</mat-label>
-            <input matInput formControlName="email" />
-            <!-- pending state -->
-            <mat-hint *ngIf="email?.pending && !email?.invalid">Checking email availability...</mat-hint>
-            <!-- Required -->
-            <mat-error *ngIf="email?.touched && email?.hasError('required')">Email is required</mat-error>
-            <!-- Email Format -->
-            <mat-error *ngIf="email?.touched && email?.hasError('email')">Please enter a valid email</mat-error>
-            <!-- Async business error -->
-             <mat-error *ngIf="email?.touched && email?.hasError('emailTaken')">Email is already registered</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Password</mat-label>
-            <input matInput type="password" formControlName="password" />
-            <mat-error *ngIf="shouldShowError('password') && password?.hasError('required')">Password is required</mat-error>
-            <mat-error *ngIf="shouldShowError('password') && password?.hasError('minlength')">Password must be at least 8 characters long</mat-error>
-            <mat-error *ngIf="shouldShowError('password') && password?.hasError('maxlength')">Password must be at most 16 characters long</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Confirm Password</mat-label>
-            <input matInput type="password" formControlName="confirmPassword" />
-            <mat-error *ngIf="shouldShowError('confirmPassword') && confirmPassword?.hasError('required')">Confirm Password is required</mat-error>
-            <mat-error *ngIf="shouldShowError('confirmPassword') && confirmPassword?.hasError('passwordMismatch')">Passwords do not match</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Role</mat-label>
-            <mat-select formControlName="roleId">
-                <!-- Roles will come from API later -->
-                <mat-option [value]="1">Teacher</mat-option>
-                <mat-option [value]="2">Student</mat-option>
-            </mat-select>
-            <mat-error *ngIf="shouldShowError('roleId')">Role is required</mat-error>
-        </mat-form-field>
-        <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid">
-            Register
-        </button>
-    </form>
-</div>
-<!-- <mat-card class="form-card">
-        <h2>User Registration</h2>
-        <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
-            <mat-form-field appearance="fill">
-                <mat-label>Name</mat-label>
-                <input matInput formControlName="username" required type="text">
-            </mat-form-field>
-
-            <mat-form-field appearance="fill">
-                <mat-label>Email ID</mat-label>
-                <input matInput formControlName="email" required type="email">
-            </mat-form-field>
-
-            <mat-form-field appearance="fill">
-                <mat-label>Password</mat-label>
-                <input matInput formControlName="passwordhash" required type="password">
-                <button mat-icon-button matSuffix type="button" matTooltip="Password must contain atleast 8 characters, uppercase, lowercase, and special character"
-                    matTooltipShowDelay="200" matTooltipHideDelay="300" aria-label="Password Requirements">
-                    <mat-icon color="accent">info</mat-icon>
-                </button>
-            </mat-form-field>
-
-            <mat-form-field appearance="fill">
-                <mat-label>Re-enter Password</mat-label>
-                <input matInput formControlName="confirmPassword" type="password">
-            </mat-form-field>
-            <div *ngIf="registrationForm.errors?.['mismatch'] && registrationForm.touched" class="error">
-                Passwords do not match. Please try again
+    <!-- CARD WITH ROUNDED CORNERS AND SHADOW -->
+    <mat-card class="registration-card">
+        
+        <!-- CARD HEADER WITH GRADIENT -->
+        <!-- Title, subtitle, and animated progress bar showing form completion -->
+        <mat-card-header class="card-header">
+            <div class="header-content">
+                <mat-card-title class="title">Create Your Account</mat-card-title>
+                <p class="subtitle">Join BrainyBingo and start learning today</p>
             </div>
+            <!-- Progress bar fills as user completes form fields (0-100%) -->
+            <div class="progress-indicator" [style.width.%]="formProgress">
+                <span class="progress-text" *ngIf="formProgress > 0">{{ formProgress }}%</span>
+            </div>
+        </mat-card-header>
 
-            <mat-form-field appearance="fill">
-                <mat-label>Select Role</mat-label>
-                <mat-select formControlName="roleId" required>
-                    <mat-option *ngFor="let role of roles" [value]="role.roleId">
-                        {{role.roleName}}
-                    </mat-option>
-                </mat-select>
-                <mat-error *ngIf="registrationForm.get('roleId')?.hasError('required') && registrationForm.get('roleId')?.touched">
-                     Role is required
-                </mat-error>
-            </mat-form-field>
+        <!-- CARD CONTENT (MAIN FORM) -->
+        <mat-card-content>
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                
+                <!-- NAME FIELD -->
+                <!-- Basic required text input with person icon -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput formControlName="name">
+                    <mat-icon matPrefix class="field-icon">person</mat-icon>
+                    <mat-error *ngIf="shouldShowError('name')">Name is required</mat-error>
+                </mat-form-field>
 
-            <button mat-raised-button color="primary" type="submit"
-                [disabled]="registrationForm.invalid">Register</button>
-            <button mat-button color="warn" type="button" (click)="cancel()">Cancel</button>
-        </form>
-    </mat-card> -->
+                <!-- EMAIL FIELD WITH ASYNC VALIDATION -->
+                <!-- Checks if email already exists when user leaves field -->
+                <!-- Shows spinner and "Checking availability..." while validating -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email Address</mat-label>
+                    <input matInput formControlName="email" type="email">
+                    <mat-icon matPrefix class="field-icon">email</mat-icon>
+                    <!-- Checking state - shows spinner while async validator running -->
+                    <mat-hint *ngIf="email?.pending && !email?.invalid" class="checking-hint">
+                        <mat-spinner diameter="16"></mat-spinner> Checking availability...
+                    </mat-hint>
+                    <!-- Validation error states -->
+                    <mat-error *ngIf="email?.touched && email?.hasError('required')">Email is required</mat-error>
+                    <mat-error *ngIf="email?.touched && email?.hasError('email')">Please enter a valid email</mat-error>
+                    <mat-error *ngIf="email?.touched && email?.hasError('emailTaken')">Email is already registered</mat-error>
+                </mat-form-field>
+
+                <!-- PASSWORD FIELD WITH VISIBILITY TOGGLE -->
+                <!-- Password input with show/hide eye icon toggle button -->
+                <!-- Triggers real-time password strength calculation -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Password</mat-label>
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" 
+                           (input)="updatePasswordStrength()">
+                    <mat-icon matPrefix class="field-icon">lock</mat-icon>
+                    <!-- Visibility toggle button with eye icon -->
+                    <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility(true)" 
+                            [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword">
+                        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <!-- Validation error messages -->
+                    <mat-error *ngIf="shouldShowError('password') && password?.hasError('required')">Password is required</mat-error>
+                    <mat-error *ngIf="shouldShowError('password') && password?.hasError('minlength')">Min 8 characters required</mat-error>
+                    <mat-error *ngIf="shouldShowError('password') && password?.hasError('maxlength')">Max 16 characters allowed</mat-error>
+                </mat-form-field>
+
+                <!-- PASSWORD STRENGTH INDICATOR -->
+                <!-- Visual bar showing password strength: Weak/Fair/Good/Strong -->
+                <!-- Only shown when user has typed in password field -->
+                <div class="password-strength-container" *ngIf="password?.value">
+                    <div class="strength-bar">
+                        <!-- Colored fill bar up to current strength level (0-100%) -->
+                        <div class="strength-fill" [ngClass]="'strength-' + passwordStrength" [style.width.%]="(passwordStrength / 4) * 100"></div>
+                    </div>
+                    <!-- Text label: Weak/Fair/Good/Strong -->
+                    <span class="strength-text" [ngClass]="'strength-text-' + passwordStrength">
+                        {{ getPasswordStrengthText() }}
+                    </span>
+                </div>
+
+                <!-- CONFIRM PASSWORD FIELD WITH VISIBILITY TOGGLE -->
+                <!-- Must match password field exactly (cross-field validator) -->
+                <!-- Shows/hides independently from password field -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Confirm Password</mat-label>
+                    <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword">
+                    <mat-icon matPrefix class="field-icon">vpn_key</mat-icon>
+                    <!-- Visibility toggle button (independent from password) -->
+                    <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility(false)" 
+                            [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hideConfirmPassword">
+                        <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <!-- Validation error messages -->
+                    <mat-error *ngIf="shouldShowError('confirmPassword') && confirmPassword?.hasError('required')">Confirm password is required</mat-error>
+                    <mat-error *ngIf="shouldShowError('confirmPassword') && confirmPassword?.hasError('passwordMismatch')">Passwords do not match</mat-error>
+                </mat-form-field>
+
+                <!-- ROLE SELECTION DROPDOWN -->
+                <!-- Select from Teacher or Student role -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Select Your Role</mat-label>
+                    <mat-select formControlName="roleId">
+                        <mat-optgroup label="Available Roles">
+                            <mat-option [value]="1">????? Teacher</mat-option>
+                            <mat-option [value]="2">????? Student</mat-option>
+                        </mat-optgroup>
+                    </mat-select>
+                    <mat-icon matPrefix class="field-icon">security</mat-icon>
+                    <mat-error *ngIf="shouldShowError('roleId')">Role is required</mat-error>
+                </mat-form-field>
+
+                <!-- SUBMIT BUTTON -->
+                <!-- Register button - disabled if form invalid or submission in progress -->
+                <!-- Shows loading spinner and "Creating Account..." text during submission -->
+                <button mat-raised-button color="primary" type="submit" 
+                    [disabled]="registerForm.invalid || isSubmitting" 
+                    class="submit-button">
+                    <!-- Loading spinner (only shown during submission) -->
+                    <mat-spinner diameter="20" *ngIf="isSubmitting"></mat-spinner>
+                    <!-- Button text (changes based on submission state) -->
+                    <span *ngIf="!isSubmitting">Register</span>
+                    <span *ngIf="isSubmitting">Creating Account...</span>
+                </button>
+            </form>
+
+            <!-- LOGIN LINK SECTION -->
+            <!-- Link for users who already have an account -->
+            <div class="login-link-container">
+                <p>Already have an account? 
+                    <a mat-button color="accent" routerLink="/login" class="login-link">Login here</a>
+                </p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

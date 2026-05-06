@@ -10,7 +10,7 @@ export function emailTakenValidator(authService: AuthService): AsyncValidatorFn 
             return of(null);
         }
 
-        // Guard 2 — don't check if email format is invalid ⭐ ADD THIS
+        // Guard 2 — don't check if email format is invalid
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(control.value)) return of(null);
 

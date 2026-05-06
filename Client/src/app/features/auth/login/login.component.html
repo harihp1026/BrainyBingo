@@ -1,20 +1,78 @@
 <div class="login-container">
-    <mat-card>
-        <mat-card-header>
-            <mat-card-title>Login</mat-card-title>
+    <mat-card class="login-card">
+        <!-- Gradient Header -->
+        <mat-card-header class="card-header">
+            <div class="header-content">
+                <mat-card-title class="title">Welcome Back</mat-card-title>
+                <p class="subtitle">Login to your BrainyBingo account</p>
+            </div>
         </mat-card-header>
+
+        <!-- Form Content -->
         <mat-card-content>
+            
+            <!-- Form Level Error Message -->
+            <div class="error-message" *ngIf="showFormError">
+                <mat-icon>error_outline</mat-icon>
+                <span>{{ formError }}</span>
+            </div>
+
             <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-                <mat-form-field apperance = "fill">
+                
+                <!-- Email Field with Icon -->
+                <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Email</mat-label>
-                    <input matInput formControlName="email" type="email" required/>
+                    <mat-icon matPrefix class="field-icon">email</mat-icon>
+                    <input matInput formControlName="email" type="email">
+                    <mat-error *ngIf="email?.touched && email?.hasError('required')">
+                        Email is required
+                    </mat-error>
+                    <mat-error *ngIf="email?.touched && email?.hasError('email')">
+                        Please enter a valid email
+                    </mat-error>
                 </mat-form-field>
-                <mat-form-field>
+
+                <!-- Password Field with Icon + Toggle -->
+                <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Password</mat-label>
-                    <input matInput formControlName="password" type="password" required/>
+                    <mat-icon matPrefix class="field-icon">lock</mat-icon>
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+                    <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()" 
+                            [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+                        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <mat-error *ngIf="password?.touched && password?.hasError('required')">
+                        Password is required
+                    </mat-error>
                 </mat-form-field>
-                <button mat-raised-button color="primary" type="submit">Login</button>
+
+                <!-- Remember Me & Forgot Password Row -->
+                <div class="remember-forgot-row">
+                    <mat-checkbox formControlName="rememberMe" class="remember-me">
+                        Remember me
+                    </mat-checkbox>
+                    <a href="#" class="forgot-password-link" (click)="$event.preventDefault()">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Login Button with Spinner -->
+                <button mat-raised-button color="primary" type="submit" 
+                        [disabled]="isLoading" class="login-button">
+                    <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+                    <span *ngIf="!isLoading">Login</span>
+                    <span *ngIf="isLoading">Logging in...</span>
+                </button>
             </form>
+
+            <!-- Sign Up Link -->
+            <div class="signup-link-container">
+                <p>Don't have an account? 
+                    <a mat-button color="accent" routerLink="/feature/register" class="signup-link">
+                        Sign up here
+                    </a>
+                </p>
+            </div>
         </mat-card-content>
     </mat-card>
 </div>

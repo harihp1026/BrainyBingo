@@ -35,10 +35,14 @@ namespace OnlineQuiz.WebAPI.Controllers.Extensions
             //BLL
             services.AddScoped<ICommonManager, CommonManager>();
             services.AddScoped<ILoginManager, LoginManager>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
+            services.AddScoped<IRegistrationManager, RegistrationManager>();
 
             //DAL
             services.AddScoped<ICommonRepository, CommonRepository>();
             services.AddScoped<ILoginRepository, LoginRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<ILoginAuditRepository,  LoginAuditRepository>();
 
             // JWT Helper
             services.AddTransient<JWTHelper>();

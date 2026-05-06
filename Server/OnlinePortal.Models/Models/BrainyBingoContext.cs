@@ -18,6 +18,7 @@ namespace OnlineQuiz.Models.Models
 
         public virtual DbSet<AttemptAnswer> AttemptAnswers { get; set; } = null!;
         public virtual DbSet<EmailLog> EmailLogs { get; set; } = null!;
+        public virtual DbSet<LoginAuditLog> LoginAuditLogs { get; set; } = null!;
         public virtual DbSet<Option> Options { get; set; } = null!;
         public virtual DbSet<Question> Questions { get; set; } = null!;
         public virtual DbSet<Quiz> Quizzes { get; set; } = null!;
@@ -31,7 +32,7 @@ namespace OnlineQuiz.Models.Models
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseSqlServer("Server=np:\\\\.\\pipe\\LOCALDB#595F4DC4\\tsql\\query;Database=BrainyBingo;Trusted_Connection=True;TrustServerCertificate=True");
+                optionsBuilder.UseSqlServer("Data Source =(localdb)\\projectplay;Initial Catalog=BrainyBingo;Integrated Security=True; TrustServerCertificate = True");
             }
         }
 
@@ -67,6 +68,37 @@ namespace OnlineQuiz.Models.Models
                     .HasDefaultValueSql("(getdate())");
 
                 entity.Property(e => e.Subject).HasMaxLength(255);
+            });
+
+            modelBuilder.Entity<LoginAuditLog>(entity =>
+            {
+                entity.HasKey(e => e.LogId)
+                    .HasName("PK__LoginAud__5E548648637BD988");
+
+                entity.ToTable("LoginAuditLog");
+
+                entity.HasIndex(e => new { e.Email, e.Timestamp }, "IX_Email_Timestamp");
+
+                entity.Property(e => e.Email)
+                    .HasMaxLength(256)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.FailureReason)
+                    .HasMaxLength(255)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.IpAddress)
+                    .HasMaxLength(45)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Timestamp)
+                    .HasColumnType("datetime")
+                    .HasDefaultValueSql("(getdate())");
+
+                entity.HasOne(d => d.User)
+                    .WithMany(p => p.LoginAuditLogs)
+                    .HasForeignKey(d => d.UserId)
+                    .HasConstraintName("FK__LoginAudi__UserI__57DD0BE4");
             });
 
             modelBuilder.Entity<Option>(entity =>
@@ -137,26 +169,48 @@ namespace OnlineQuiz.Models.Models
 
                 entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
 
-                entity.Property(e => e.Name).HasMaxLength(50);
+                entity.Property(e => e.RoleName).HasMaxLength(50);
             });
 
             modelBuilder.Entity<User>(entity =>
             {
+                entity.HasIndex(e => e.Email, "UX_User_Email")
+                    .IsUnique();
+
                 entity.Property(e => e.CreatedDate).HasColumnType("smalldatetime");
 
-                entity.Property(e => e.Email).HasMaxLength(255);
+                entity.Property(e => e.Email)
+                    .HasMaxLength(255)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.IsEmailVerified).HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.LastLogin).HasColumnType("smalldatetime");
+
+                entity.Property(e => e.LoginAttempts).HasDefaultValueSql("((0))");
 
                 entity.Property(e => e.ModifiedDate).HasColumnType("smalldatetime");
 
-                entity.Property(e => e.PasswordHash).HasMaxLength(255);
+                entity.Property(e => e.PasswordHash)
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasDefaultValueSql("('12345678')");
+
+                entity.Property(e => e.PasswordSalt)
+                    .HasMaxLength(128)
+                    .IsUnicode(false)
+                    .HasDefaultValueSql("('12345678')");
 
                 entity.Property(e => e.RoleId).HasColumnName("RoleID");
 
-                entity.Property(e => e.Username).HasMaxLength(100);
+                entity.Property(e => e.UserName)
+                    .HasMaxLength(255)
+                    .IsUnicode(false);
 
                 entity.HasOne(d => d.Role)
                     .WithMany(p => p.Users)
                     .HasForeignKey(d => d.RoleId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_Users_Roles");
             });
 

@@ -1,24 +1,86 @@
-<p>user-list works!</p>
+<!-- MAIN CONTAINER AND PAGE LAYOUT -->
+<!-- Contains entire user list page with header, search, message, and grid sections -->
+<div class="user-list-container">
+  
+  <!-- HEADER SECTION -->
+  <!-- Page title and description for user management -->
+  <div class="list-header">
+    <h1 class="list-title">User Management</h1>
+    <p class="list-subtitle">Manage and edit user details</p>
+  </div>
 
-<h2>User List</h2>
+  <!-- SEARCH SECTION -->
+  <!-- Search input with real-time filtering and debounced API calls -->
+  <!-- Shows loading spinner while search results are being fetched -->
+  <div class="search-section">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search Users</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="searchControl" placeholder="Search by name, email, or ID">
+      <mat-icon matSuffix *ngIf="searchControl.value" (click)="searchControl.setValue('')" class="clear-icon">close</mat-icon>
+    </mat-form-field>
+    <p *ngIf="isLoading" class="loading-indicator">
+      <mat-spinner diameter="20"></mat-spinner>
+      <span>Searching...</span>
+    </p>
+  </div>
 
-<input type="text" [formControl]="searchControl" placeholder="Search users...">
+  <!-- STATUS MESSAGE SECTION -->
+  <!-- Shows success/error notifications - automatically clears after 3 seconds -->
+  <div *ngIf="message" class="message-banner" [class.success]="isMessageSuccess()">
+    <mat-icon>{{ isMessageSuccess() ? 'check_circle' : 'info' }}</mat-icon>
+    <span>{{ message }}</span>
+  </div>
 
-<p *ngIf = "isLoading">Searching.......</p>
-
-
-<ul>
-    <li *ngFor="let user of users" >
-        <span (click) = "selectUser(user)">
-            {{ user.Username }}
+  <!-- USER CARDS GRID SECTION -->
+  <!-- Displays all users in responsive grid of clickable cards -->
+  <!-- Each card shows avatar, username, ID, status badge, and email -->
+  <div class="users-grid" *ngIf="users.length > 0; else noUsersFound">
+    <div 
+      *ngFor="let user of users" 
+      class="user-card"
+      [class.selected]="selectedUser?.UserId === user.UserId"
+      (click)="selectUser(user)">
+      
+      <!-- Card Header: Avatar, Name, Status Badge -->
+      <div class="card-header">
+        <div class="user-avatar">
+          {{ getInitial(user.Username) }}
+        </div>
+        <div class="card-title-section">
+          <h3 class="user-name">{{ user.Username }}</h3>
+          <p class="user-id">ID: {{ user.UserId }}</p>
+        </div>
+        <span class="status-badge" [class.active]="user.IsActive" [class.inactive]="!user.IsActive">
+          {{ user.IsActive ? 'Active' : 'Inactive' }}
         </span>
+      </div>
 
-        <app-user-detail
-            *ngIf = "selectedUser?.Userid === user.Userid"
-            [user]="user"
-            (deleteUser)="handleDelete($event)">
-        </app-user-detail>
-    </li>
+      <!-- Card Body: User Information -->
+      <div class="card-body">
+        <div class="info-row">
+          <mat-icon class="info-icon">email</mat-icon>
+          <span class="info-text">{{ user.Email }}</span>
+        </div>
+      </div>
 
-    
-</ul>
+      <!-- Card Footer: Interaction Hint -->
+      <div class="card-footer">
+        <small class="selection-hint">Click to view details</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- NO USERS FOUND MESSAGE -->
+  <!-- Shown when search returns no results or no users exist -->
+  <ng-template #noUsersFound>
+    <div class="no-users-message" *ngIf="!isLoading">
+      <mat-icon>people_outline</mat-icon>
+      <h3>No users found</h3>
+      <p>Try adjusting your search criteria</p>
+    </div>
+  </ng-template>
+
+  <!-- User detail is now displayed in a Material Dialog popup when card is clicked -->
+
+</div>

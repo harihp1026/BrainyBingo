@@ -37,7 +37,7 @@ namespace OnlineQuiz.BLL.Manager
                 return roles.Select(r => new RolesResponseDTO
                 {
                     RoleId = r.RoleId,
-                    RoleName = r.Name,
+                    RoleName = r.RoleName,
                     CreatedDate = r.CreatedDate
                 }).ToList();
             }
@@ -56,8 +56,9 @@ namespace OnlineQuiz.BLL.Manager
                 return users.Select(u => new UsersDTO
                 {
                     UserId = u.UserId,
-                    Username = u.Username,
-                    Email = u.Email
+                    Username = u.UserName,
+                    Email = u.Email,
+                    IsActive = u.IsActive
                 }).ToList();
             }
             catch (Exception ex)
