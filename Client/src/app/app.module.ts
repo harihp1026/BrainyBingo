@@ -14,7 +14,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
-import { FooterComponent } from './shared/components/footer/footer.component';
 import { AitestComponent } from './aitest/aitest.component';
 import { LoginComponent } from './features/auth/login/login.component';
 import { SharedModule } from './shared/shared.module';
@@ -27,7 +26,6 @@ import { UserModule } from './users/user/user.module';
 @NgModule({
   declarations: [
     AppComponent,
-    FooterComponent,
     AitestComponent
   ],
   imports: [

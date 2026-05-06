@@ -1,9 +1,131 @@
-<p>user-detail works!</p>
+<!-- MAIN CONTAINER -->
+<!-- Shows when user is selected - hidden when no user selected -->
+<div class="user-detail-container" *ngIf="showDetails">
+  
+  <!-- HEADER SECTION WITH TITLE AND ACTION MENU -->
+  <!-- Displays "User Details" title, edit/view mode badge, and action menu button -->
+  <div class="user-header">
+    <div class="header-title">
+      <h2 class="section-title">User Details</h2>
+      <!-- Badge shows current mode: "Editing" or "View" -->
+      <span class="status-badge" [class.edit-mode]="isEditMode">
+        {{ isEditMode ? 'Editing' : 'View' }}
+      </span>
+    </div>
+    
+    <!-- ACTION MENU BUTTON (only shown in view mode) -->
+    <!-- Opens menu with Edit and Delete options -->
+    <button 
+      mat-icon-button 
+      [matMenuTriggerFor]="menu" 
+      *ngIf="!isEditMode"
+      class="action-menu-btn"
+      matTooltip="More options">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    
+    <!-- MENU ITEMS (triggers Edit/Delete actions) -->
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="onEdit()" class="menu-edit-item">
+        <mat-icon>edit</mat-icon>
+        <span>Edit User</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="onDelete()" class="menu-delete-item">
+        <mat-icon>delete</mat-icon>
+        <span>Delete User</span>
+      </button>
+    </mat-menu>
+  </div>
 
-<div *ngIf = "user">
-  <h3>User Details</h3>
-  <p>Name: {{ user.name }}</p>
-  <p>Email: {{ user.email }}</p>
+  <!-- VIEW MODE SECTION (read-only user info) -->
+  <!-- Shown when isEditMode = false - displays user info as read-only text -->
+  <div class="user-info-card" *ngIf="!isEditMode">
+    <div class="info-field">
+      <mat-icon class="field-icon">person</mat-icon>
+      <div class="field-content">
+        <label class="field-label">Username</label>
+        <p class="field-value">{{ user.Username }}</p>
+      </div>
+    </div>
 
-  <button (click)="onDelete()">Delete User</button>
+    <mat-divider class="field-divider"></mat-divider>
+
+    <div class="info-field">
+      <mat-icon class="field-icon">email</mat-icon>
+      <div class="field-content">
+        <label class="field-label">Email Address</label>
+        <p class="field-value">{{ user.Email }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE SECTION (editable form) -->
+  <!-- Shown when isEditMode = true - allows editing user details with validation -->
+  <div class="edit-form-card" *ngIf="isEditMode" [formGroup]="editForm">
+    <div class="form-content">
+      <!-- Username input field with icon and validation -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Username</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput formControlName="username" placeholder="Enter username">
+        <!-- Validation errors (shown only if field was touched) -->
+        <mat-error *ngIf="editForm.get('username')?.hasError('required')">
+          Username is required
+        </mat-error>
+        <mat-error *ngIf="editForm.get('username')?.hasError('minlength')">
+          Username must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Email input field with icon and validation -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Email Address</mat-label>
+        <mat-icon matPrefix>email</mat-icon>
+        <input matInput formControlName="email" type="email" placeholder="Enter email">
+        <!-- Validation errors (shown only if field was touched) -->
+        <mat-error *ngIf="editForm.get('email')?.hasError('required')">
+          Email is required
+        </mat-error>
+        <mat-error *ngIf="editForm.get('email')?.hasError('email')">
+          Please enter a valid email
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- SAVE/CANCEL BUTTONS (only shown in edit mode) -->
+    <!-- Save button disabled if form is invalid or has no changes (pristine) -->
+    <!-- Cancel button always enabled to allow reverting changes -->
+    <div class="button-group">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        (click)="onSave()" 
+        [disabled]="editForm.invalid || !editForm.dirty"
+        class="save-btn">
+        <mat-icon>save</mat-icon>
+        <span>Save Changes</span>
+      </button>
+      <button mat-stroked-button (click)="onCancel()" class="cancel-btn">
+        <mat-icon>close</mat-icon>
+        <span>Cancel</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CHANGE LOG SECTION -->
+  <!-- Shows history of user selection changes - for debugging and audit trail -->
+  <div class="changelog-section" *ngIf="changeLog.length > 0">
+    <h4 class="changelog-title">
+      <mat-icon>history</mat-icon>
+      Change Log
+    </h4>
+    <ul class="changelog-list">
+      <li *ngFor="let log of changeLog">
+        <mat-icon class="log-icon">info</mat-icon>
+        {{ log }}
+      </li>
+    </ul>
+  </div>
+
 </div>

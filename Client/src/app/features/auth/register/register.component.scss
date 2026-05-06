@@ -1,30 +1,387 @@
-.registration-container{
+// Variables
+$primary-green: #4caf50;
+$light-green: #81c784;
+$pale-green: #c8e6c9;
+$dark-green: #388e3c;
+$error-red: #f44336;
+$warning-orange: #ff9800;
+$success-green: #4caf50;
+$text-gray: #333;
+$border-gray: #e0e0e0;
+
+// Animations
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+// Main Container
+.registration-container {
     display: flex;
     justify-content: center;
-    margin-top: 3rem;
-    padding: 1rem;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
-.form-card{
+// Card Styling
+.registration-card {
     width: 100%;
-    max-width: 450px;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    max-width: 500px;
+    padding: 0 !important;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    animation: slideInUp 0.6s ease-out;
+    overflow: hidden;
+
+    // Header with enhanced gradient
+    .card-header {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 50%, #2e7d32 100%);
+        padding: 2rem !important;
+        color: white;
+        margin: 0 !important;
+        position: relative;
+        border-radius: 24px 24px 0 0;
+
+        .header-content {
+            .title {
+                font-size: 1.75rem;
+                font-weight: 600;
+                margin: 0 0 0.5rem 0 !important;
+                letter-spacing: 0.5px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+                opacity: 0.95;
+                margin: 0;
+                font-weight: 300;
+            }
+        }
+
+        // Progress Indicator
+        .progress-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.3);
+            transition: width 0.3s ease;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+                animation: shimmer 2s infinite;
+            }
+
+            .progress-text {
+                position: absolute;
+                right: 10px;
+                top: 8px;
+                font-size: 0.7rem;
+                color: white;
+                font-weight: 600;
+            }
+        }
+    }
+
+    // Card Content
+    mat-card-content {
+        padding: 2.5rem 2rem !important;
+    }
 }
 
-h2{
-    text-align: center;
+// Form Fields
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+// Material Form Field Customization
+mat-form-field {
+    &.full-width {
+        width: 100%;
+    }
+
+    ::ng-deep {
+        // Focused state with green accent
+        &.mat-focused {
+            .mat-form-field-label {
+                color: $primary-green !important;
+            }
+
+            .mat-form-field-outline-thick {
+                color: $primary-green !important;
+            }
+        }
+
+        // Error state
+        &.mat-form-field-invalid {
+            .mat-form-field-label {
+                color: $error-red !important;
+            }
+
+            .mat-form-field-outline-thick {
+                color: $error-red !important;
+            }
+        }
+    }
+}
+
+// Input Field Styling
+input[matInput],
+mat-select {
+    font-size: 0.95rem;
+    color: $text-gray;
+    transition: all 0.3s ease;
+
+    &::placeholder {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+}
+
+// Icons in form fields
+.field-icon {
+    color: $primary-green;
+    transition: color 0.3s ease;
+}
+
+// Required asterisk styling
+.required {
+    color: $error-red;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+// Hints and Errors
+mat-hint,
+mat-error {
+    font-size: 0.8rem !important;
+
+    &.checking-hint {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $warning-orange !important;
+        animation: pulse 2s infinite;
+    }
+}
+
+// Password Strength Indicator
+.password-strength-container {
+    margin-top: -1rem;
     margin-bottom: 1.5rem;
+    animation: fadeIn 0.3s ease;
+
+    .strength-bar {
+        height: 6px;
+        background-color: $border-gray;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+
+            // Strength levels: 1=Weak, 2=Fair, 3=Good, 4=Strong
+            &.strength-1 {
+                background-color: $error-red;
+            }
+
+            &.strength-2 {
+                background-color: $warning-orange;
+            }
+
+            &.strength-3 {
+                background-color: #ffc107;
+            }
+
+            &.strength-4 {
+                background-color: $success-green;
+            }
+        }
+    }
+
+    .strength-text {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: color 0.3s ease;
+
+        &.strength-text-1 {
+            color: $error-red;
+        }
+
+        &.strength-text-2 {
+            color: $warning-orange;
+        }
+
+        &.strength-text-3 {
+            color: #ffc107;
+        }
+
+        &.strength-text-4 {
+            color: $success-green;
+        }
+    }
 }
 
-mat-form-field{
-    display: block;
-    width: 100%;
-    margin-bottom: 1rem;
+// Submit Button
+.submit-button {
+    background: linear-gradient(135deg, $primary-green 0%, $dark-green 100%) !important;
+    color: white !important;
+    padding: 0.75rem 2rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    border-radius: 8px !important;
+    margin-top: 1rem !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+
+    &:not(:disabled) {
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    &:disabled {
+        background: linear-gradient(135deg, #bdbdbd 0%, #9e9e9e 100%) !important;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
 }
 
-button{
-    width: 100%;
-    margin-top: 1rem;
+// Login Link Section
+.login-link-container {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $border-gray;
+    text-align: center;
+
+    p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+
+        .login-link {
+            text-transform: none !important;
+            font-weight: 600;
+            letter-spacing: 0;
+            padding: 0 0.5rem !important;
+
+            &::after {
+                content: ' ?';
+                margin-left: 0.25rem;
+                transition: margin-left 0.3s ease;
+            }
+
+            &:hover {
+                &::after {
+                    margin-left: 0.5rem;
+                }
+            }
+        }
+    }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    .registration-container {
+        padding: 1rem;
+        min-height: 100vh;
+    }
+
+    .registration-card {
+        max-width: 100%;
+        
+        .card-header {
+            padding: 1.5rem !important;
+
+            .header-content .title {
+                font-size: 1.5rem;
+            }
+        }
+
+        mat-card-content {
+            padding: 1.5rem !important;
+        }
+    }
+
+    form {
+        gap: 1.2rem;
+    }
+
+    .password-strength-container {
+        margin: -0.8rem 0 1.2rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-card {
+        .card-header {
+            padding: 1rem !important;
+
+            .header-content .title {
+                font-size: 1.25rem;
+            }
+
+            .header-content .subtitle {
+                font-size: 0.8rem;
+            }
+        }
+
+        mat-card-content {
+            padding: 1rem !important;
+        }
+    }
+
+    form {
+        gap: 1rem;
+    }
+
+    .submit-button {
+        padding: 0.65rem 1.5rem !important;
+        font-size: 0.9rem !important;
+    }
 }

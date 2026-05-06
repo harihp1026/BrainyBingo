@@ -47,7 +47,7 @@ namespace OnlineQuiz.BLL.Utilities
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Email), //sub: Subject(standard for identifying the user(Email))
                 new Claim("UserId", user.UserId.ToString()), //userId: Internal UserID genertaed for user
-                new Claim(ClaimTypes.Role, user.Role?.Name ?? "Guest"), //role: Admin, Student etc..
+                new Claim(ClaimTypes.Role, user.Role?.RoleName ?? "Guest"), //role: Admin, Student etc..
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()) //Unique token ID: To prevent replay attacks
             };
 

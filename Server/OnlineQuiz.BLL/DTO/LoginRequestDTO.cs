@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OnlineQuiz.DAL.DTO
+namespace OnlineQuiz.BLL.DTO
 {
-    public class LoginRequestDto
+    public class LoginRequestDTO
     {
-        public string Email { get; set; }
-        public string Password { get; set; }
+        public string Email { get; set; } = null!;
+        public string Password { get; set; } = null!;
+        public bool RememberMe { get; set; } = false;
     }
 
 }

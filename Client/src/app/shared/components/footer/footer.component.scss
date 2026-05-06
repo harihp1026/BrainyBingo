@@ -1,21 +1,188 @@
-// body {
-//     display: flex;
-//     flex-direction: column;
-//     min-height: 100vh;
-// }
-
+// Footer Styling
 .footer {
+    background: linear-gradient(135deg, #673ab7 0%, #9c27b0 50%, #4caf50 100%);
+    color: white;
+    padding: 50px 2rem 0;
     margin-top: auto;
-    /* Pushes the footer to the bottom */
-    background-color: #f8f9fa;
-    /* Change this to your preferred color */
-    padding: 20px 0;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    
+    box-shadow: 0 -4px 12px rgba(156, 39, 176, 0.2);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+// Footer Sections
+.footer-section {
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    animation: fadeIn 0.6s ease-out;
+
+    h4, h5 {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        letter-spacing: 0.5px;
+    }
+
+    p {
+        margin: 0;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
 }
 
 .about-us {
     text-align: center;
+}
+
+// Divider
+.footer-divider {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    margin: 2rem 0 !important;
+}
+
+// Social Links Section
+.social-section {
+    text-align: center;
+
+    h5 {
+        font-size: 1.1rem;
+    }
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+
+    mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+    }
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.35);
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.6);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+}
+
+// Footer Bottom (Copyright)
+.footer-bottom {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 2rem;
+
+    p {
+        margin: 0;
+        font-size: 0.85rem;
+        opacity: 0.9;
+
+        a {
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+
+            &:hover {
+                text-decoration: underline;
+                opacity: 1;
+            }
+        }
+    }
+}
+
+// Fade In Animation
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    .footer {
+        padding: 30px 1rem 0;
+    }
+
+    .footer-content {
+        padding: 1rem;
+    }
+
+    .footer-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+        gap: 1.5rem;
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+
+        mat-icon {
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 20px 0.5rem 0;
+    }
+
+    .footer-content {
+        padding: 0.5rem;
+    }
+
+    .footer-section h4, 
+    .footer-section h5 {
+        font-size: 1rem;
+    }
+
+    .footer-section p {
+        font-size: 0.85rem;
+    }
+
+    .social-links {
+        gap: 1rem;
+    }
+
+    .social-link {
+        width: 36px;
+        height: 36px;
+
+        mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    .footer-bottom p {
+        font-size: 0.75rem;
+    }
 }

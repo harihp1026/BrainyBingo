@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json.Serialization;
+using Online_Quiz;
 using OnlineQuiz.Models.Models;
 //using OnlinePortal.Models.OnlineQuizModels;
 
@@ -31,7 +32,13 @@ namespace OnlineQuiz.WebAPI
 
             services.AddCors(c =>
             {
-                c.AddPolicy("AllowOrigin", options => options.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+                c.AddPolicy("AllowAngularApp", policy =>
+                {
+                    policy.WithOrigins("http://localhost:4200")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials();
+                });
             });
 
             string conn = Configuration.GetValue<string>("ConnectionStrings:OnlineQuizDBConnectionString");
@@ -50,7 +57,7 @@ namespace OnlineQuiz.WebAPI
             services.AddResponseCaching();
 
             var jwtSettings = Configuration.GetSection("Jwt");
-            var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]);
+            var key = Encoding.UTF8.GetBytes(jwtSettings["Secret"]);
 
             services.AddAuthentication(options =>
             {
@@ -89,19 +96,31 @@ namespace OnlineQuiz.WebAPI
             {
                 app.UseDeveloperExceptionPage();
             }
-            app.UseCors("AllowOrigin");
+            app.UseCors("AllowAngularApp");
             app.UseHttpsRedirection();
             app.UseResponseCaching();
             app.UseRouting();
 
+            //Security Header Middlewares
+            app.Use(async (context, next) =>
+            {
+                context.Response.Headers.Add("X-Content-Type-Options", "nosniff");
+                context.Response.Headers.Add("X-Frame-Options", "DENY");
+                context.Response.Headers.Add("X-XSS-Protection", "1;mode=block");
+                context.Response.Headers.Add("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+                context.Response.Headers.Add("Content-Security-Policy", "default-src 'self'");
+                await next();
+            });
+
             //Enabling auth middlewares
+            //app.UseMiddleware<ExceptionHandlingMiddleware>(); to be implemented soon
             app.UseAuthentication();
             app.UseAuthorization();
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllers();
             });
-            app.UseWebSockets();
+            app.UseWebSockets();            
         }
     }
 }

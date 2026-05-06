@@ -95,7 +95,7 @@ namespace OnlineQuiz.DAL.Repository
                     result.Add(new Role
                     {
                         RoleId = reader.GetInt32(0),
-                        Name = reader.GetString(1),
+                        RoleName = reader.GetString(1),
                         CreatedDate = reader.GetDateTime(2),
                     });
                 }
@@ -110,7 +110,7 @@ namespace OnlineQuiz.DAL.Repository
             if (!string.IsNullOrWhiteSpace(search))
             {
                 query = query.Where(u =>
-                u.Username.Contains(search) ||
+                u.UserName.Contains(search) ||
                 u.Email.Contains(search)
                 );
             }

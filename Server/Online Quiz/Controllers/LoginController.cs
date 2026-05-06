@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using OnlineQuiz.BLL.DTO;
 using OnlineQuiz.BLL.Interface;
 using OnlineQuiz.DAL.DTO;
 
@@ -20,7 +21,7 @@ namespace Online_Quiz.Controllers
 
         [HttpPost]
         [Route("auth")]
-        public async Task<IActionResult> Login([FromBody] LoginRequestDto loginRequest)
+        public async Task<IActionResult> Login([FromBody] LoginRequestDTO loginRequest)
         {
             try
             {
